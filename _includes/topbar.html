@@ -1,0 +1,20 @@
+{% assign nav_key = page.nav_key | default: 'main' %}
+<div class="topbar premium-topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.data.site.brand }} home">
+      <img class="brand-logo" src="{{ '/assets/logo.png' | relative_url }}" alt="{{ site.data.site.brand }} logo" />
+      <div class="brand-title">
+        <b>{{ site.data.site.brand }}</b>
+        <span>{{ site.data.site.tagline }}</span>
+      </div>
+    </a>
+    <nav class="nav premium-nav" aria-label="Primary navigation">
+      {% for item in site.data.navigation[nav_key] %}
+        <a href="{{ item.url | relative_url }}" class="{% if item.cta %}nav-cta{% endif %}">{{ item.title }}</a>
+      {% endfor %}
+      {% unless page.nav_key == 'main_vi' %}
+        <a href="{{ site.data.site.student_login }}" class="nav-login">Student Login</a>
+      {% endunless %}
+    </nav>
+  </div>
+</div>
